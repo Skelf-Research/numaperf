@@ -9,7 +9,6 @@ repo_url: https://github.com/Skelf-Research/numaperf
 theme:
   name: material
   features:
-    - navigation.tabs
     - navigation.sections
     - navigation.expand
     - navigation.top
