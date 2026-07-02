@@ -10,6 +10,12 @@
 
 numaperf gives you explicit control over memory placement, thread pinning, and work scheduling on NUMA systems. Stop guessing where your data lives and start guaranteeing it.
 
+<p align="center">
+  <a href="https://numaperf.skelfresearch.com"><b>Website</b></a> •
+  <a href="https://docs.skelfresearch.com/numaperf">Documentation</a> •
+  <a href="https://skelfresearch.com">Skelf Research</a>
+</p>
+
 ## Why numaperf?
 
 On multi-socket servers, memory access latency varies by 2-3x depending on which CPU accesses which memory. Most applications ignore this, leading to unpredictable performance. numaperf makes NUMA a first-class concern:
@@ -119,3 +125,15 @@ For support, contact [support@skelfresearch.com](mailto:support@skelfresearch.co
 ---
 
 Built with care by [Skelf Research](https://github.com/Skelf-Research).
+
+---
+
+## Part of Skelf Research
+
+`numaperf` is built by **[Skelf Research](https://skelfresearch.com)** — an independent UK AI research lab publishing production-grade open-source projects.
+
+🌐 [Website](https://numaperf.skelfresearch.com) · 📚 [Documentation](https://docs.skelfresearch.com/numaperf) · 🔬 [All projects](https://skelfresearch.com/projects) · 🤗 [Hugging Face](https://huggingface.co/skelfresearch)
+
+**Related projects:** [zviz](https://zviz.skelfresearch.com) (container isolation) · [gpuemu](https://gpuemu.skelfresearch.com) (GPU kernel correctness) · [sigc](https://sigc.skelfresearch.com) (the quant's compiler)
+
+<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
