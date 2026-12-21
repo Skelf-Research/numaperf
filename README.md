@@ -136,4 +136,4 @@ Built with care by [Skelf Research](https://github.com/Skelf-Research).
 
 **Related projects:** [zviz](https://zviz.skelfresearch.com) (container isolation) · [gpuemu](https://gpuemu.skelfresearch.com) (GPU kernel correctness) · [sigc](https://sigc.skelfresearch.com) (the quant's compiler)
 
-<sub>Released under MIT / Apache-2.0. © Skelf Research Limited.</sub>
+<sub>Released under the MIT License. © Skelf Research Limited.</sub>
