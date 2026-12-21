@@ -66,6 +66,12 @@ cargo test --workspace
 cargo run -p numaperf-bench -- bench
 ```
 
+## Releasing
+
+1. Move the `## [Unreleased]` entries in `CHANGELOG.md` into a new `## [X.Y.Z] - YYYY-MM-DD` section (and update `documentation/docs/reference/changelog.md` to match).
+2. Tag the release and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow creates the GitHub Release with that changelog section as its notes. It fails if the section is missing.
+
 ## Questions?
 
 - Open a [GitHub discussion](https://github.com/Skelf-Research/numaperf/discussions)
