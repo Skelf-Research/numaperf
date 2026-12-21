@@ -27,5 +27,5 @@ keywords = ["numa", "memory", "performance", "scheduling", "affinity"]
 categories = ["concurrency", "memory-management", "os"]
 
 [workspace.dependencies]
-thiserror = "1.0"
+thiserror = "2.0"
 libc = "0.2"
