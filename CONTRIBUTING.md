@@ -75,7 +75,6 @@ cargo run -p numaperf-bench -- bench
 ## Questions?
 
 - Open a [GitHub discussion](https://github.com/Skelf-Research/numaperf/discussions)
-- Email [support@skelfresearch.com](mailto:support@skelfresearch.com)
 
 ## License
 

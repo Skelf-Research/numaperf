@@ -120,7 +120,7 @@ Contributions are welcome! Please see our [GitHub repository](https://github.com
 - [Issue tracker](https://github.com/Skelf-Research/numaperf/issues)
 - [Contributing guidelines](https://github.com/Skelf-Research/numaperf/blob/main/CONTRIBUTING.md)
 
-For support, contact [support@skelfresearch.com](mailto:support@skelfresearch.com).
+For support, [open an issue](https://github.com/skelf-labs/numaperf/issues/new).
 
 ---
 
