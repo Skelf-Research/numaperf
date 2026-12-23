@@ -6,7 +6,7 @@ numaperf is a comprehensive toolkit for building NUMA-aware applications in Rust
 
 ## Why numaperf?
 
-Modern servers have Non-Uniform Memory Access (NUMA) architectures where memory access latency depends on which CPU accesses which memory. Accessing "remote" memory (on a different NUMA node) can be 2-3x slower than "local" memory.
+Modern servers have Non-Uniform Memory Access (NUMA) architectures where memory access latency depends on which CPU accesses which memory. Accessing "remote" memory (on a different NUMA node) is slower than "local" memory; how much depends on the machine, and numaperf has not yet published its own measurement (see [CLAIMS.md](https://github.com/skelf-labs/numaperf/blob/main/CLAIMS.md)).
 
 numaperf helps you:
 

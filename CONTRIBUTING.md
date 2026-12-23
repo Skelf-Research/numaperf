@@ -6,7 +6,7 @@ Thank you for your interest in contributing to numaperf!
 
 ### Reporting Issues
 
-- Use the [GitHub issue tracker](https://github.com/Skelf-Research/numaperf/issues)
+- Use the [GitHub issue tracker](https://github.com/skelf-labs/numaperf/issues)
 - Search existing issues before creating a new one
 - Include your OS, kernel version, and Rust version
 - Provide a minimal reproduction case if possible
@@ -53,7 +53,7 @@ cargo test --workspace -- --nocapture
 
 ```bash
 # Clone the repository
-git clone https://github.com/Skelf-Research/numaperf.git
+git clone https://github.com/skelf-labs/numaperf.git
 cd numaperf
 
 # Build all crates
@@ -74,8 +74,8 @@ cargo run -p numaperf-bench -- bench
 
 ## Questions?
 
-- Open a [GitHub discussion](https://github.com/Skelf-Research/numaperf/discussions)
-- Email [support@skelfresearch.com](mailto:support@skelfresearch.com)
+- Open a [GitHub issue](https://github.com/skelf-labs/numaperf/issues)
+- Report security problems privately through [GitHub private reporting](https://github.com/skelf-labs/numaperf/security/advisories/new) (see [SECURITY.md](SECURITY.md))
 
 ## License
 

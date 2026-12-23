@@ -57,10 +57,10 @@ fn main() -> Result<(), numaperf::NumaError> {
 
 ## Part of numaperf
 
-This is the main entry point for the [numaperf](https://github.com/Skelf-Research/numaperf) workspace.
+This is the main entry point for the [numaperf](https://github.com/skelf-labs/numaperf) workspace.
 
 - [Documentation](https://docs.skelfresearch.com/numaperf)
-- [GitHub](https://github.com/Skelf-Research/numaperf)
+- [GitHub](https://github.com/skelf-labs/numaperf)
 
 ## License
 

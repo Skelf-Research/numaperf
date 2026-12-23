@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it by emailing [support@skelfresearch.com](mailto:support@skelfresearch.com).
+If you discover a security vulnerability, report it privately through GitHub's private vulnerability reporting: go to the [Security tab](https://github.com/skelf-labs/numaperf/security) and choose **Report a vulnerability**, or open <https://github.com/skelf-labs/numaperf/security/advisories/new> directly.
 
 Please include:
 

@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Documentation site: sidebar navigation and corrected links to the Skelf Research project pages.
+- Documentation site: sidebar navigation and corrected links to the project pages.
+- The project is now maintained by Skelf Labs: repository links point to `github.com/skelf-labs/numaperf`, the licence names the Skelf Labs contributors, and security and conduct reports go through GitHub private reporting instead of email.
+- README: the remote-memory latency figure is marked as unmeasured, and the platform table says what CI actually tests.
+
+### Added
+
+- `CLAIMS.md`, a ledger of every performance and capability claim with its evidence, and a "What doesn't work yet" section in the README.
 
 ## [0.1.0] - 2026-05-09
 
@@ -26,5 +32,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hard mode enforcement: strict vs soft mode for guaranteed NUMA placement.
 - Platform support: full support on Linux x86_64 and aarch64; graceful degradation on single-socket systems and non-Linux platforms.
 
-[Unreleased]: https://github.com/Skelf-Research/numaperf/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Skelf-Research/numaperf/releases/tag/v0.1.0
+[Unreleased]: https://github.com/skelf-labs/numaperf/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/skelf-labs/numaperf/releases/tag/v0.1.0

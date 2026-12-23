@@ -2,9 +2,9 @@
 
 [![Crates.io](https://img.shields.io/crates/v/numaperf.svg)](https://crates.io/crates/numaperf)
 [![Documentation](https://img.shields.io/badge/docs-skelfresearch.com-blue)](https://docs.skelfresearch.com/numaperf)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Skelf-Research/numaperf/blob/main/LICENSE)
-[![CI](https://github.com/Skelf-Research/numaperf/actions/workflows/ci.yml/badge.svg)](https://github.com/Skelf-Research/numaperf/actions)
-[![MSRV](https://img.shields.io/badge/MSRV-1.70-blue.svg)](https://github.com/Skelf-Research/numaperf)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/skelf-labs/numaperf/blob/main/LICENSE)
+[![CI](https://github.com/skelf-labs/numaperf/actions/workflows/ci.yml/badge.svg)](https://github.com/skelf-labs/numaperf/actions)
+[![MSRV](https://img.shields.io/badge/MSRV-1.70-blue.svg)](https://github.com/skelf-labs/numaperf)
 
 **NUMA-first runtime for latency-critical Rust applications.**
 
@@ -13,12 +13,14 @@ numaperf gives you explicit control over memory placement, thread pinning, and w
 <p align="center">
   <a href="https://numaperf.skelfresearch.com"><b>Website</b></a> •
   <a href="https://docs.skelfresearch.com/numaperf">Documentation</a> •
-  <a href="https://skelfresearch.com">Skelf Research</a>
+  <a href="#what-doesnt-work-yet">What doesn't work yet</a> •
+  <a href="CLAIMS.md">Claims</a> •
+  <a href="https://github.com/skelf-labs">Skelf Labs</a>
 </p>
 
 ## Why numaperf?
 
-On multi-socket servers, memory access latency varies by 2-3x depending on which CPU accesses which memory. Most applications ignore this, leading to unpredictable performance. numaperf makes NUMA a first-class concern:
+On multi-socket servers, memory attached to another socket is slower to reach than local memory, and how much slower depends on the machine. We have not measured it yet: the "2-3x" figure this README used to quote has no receipt ([CLAIMS.md](CLAIMS.md), [#3](https://github.com/skelf-labs/numaperf/issues/3)). Most applications ignore placement, which makes their performance depend on where the scheduler and first-touch happened to put things. numaperf makes NUMA a first-class concern:
 
 | Approach | Limitation |
 |----------|------------|
@@ -52,7 +54,7 @@ fn main() -> Result<(), numaperf::NumaError> {
         Prefault::Touch,
     )?;
 
-    // region.as_mut_slice() is now guaranteed local to node 0
+    // Bound to node 0 if the policy was applied: check region.enforcement()
     println!("Allocated {} bytes on node {}", region.len(), node0);
     Ok(())
 }
@@ -103,37 +105,48 @@ numaperf is organized as a workspace. Use the `numaperf` facade crate for everyt
 
 ## Platform Support
 
-| Platform | Support |
-|----------|---------|
-| Linux x86_64 | Full |
-| Linux aarch64 | Full |
-| macOS | Graceful degradation (no NUMA hardware) |
+| Platform | Support | Tested in CI |
+|----------|---------|--------------|
+| Linux x86_64 | Full | Yes, on single-node GitHub runners only |
+| Linux aarch64 | Intended to be full | No |
+| macOS | Graceful degradation (no NUMA hardware) | No |
+
+## What doesn't work yet
+
+numaperf 0.1 builds and its tests pass, but it has not been run in CI on a multi-node machine, and reading the code turned up the problems below. Each one links its issue.
+
+- **The quick start above does not compile.** `ScopedPin::to_node` does not exist ([#1](https://github.com/skelf-labs/numaperf/issues/1)).
+- **No performance number in this repository is measured yet.** There is no benchmark receipt for remote-vs-local latency, bandwidth or numaperf's own overheads ([#3](https://github.com/skelf-labs/numaperf/issues/3), [#38](https://github.com/skelf-labs/numaperf/issues/38)); `numaperf-bench` reports `locality_ratio: 1.0` as a constant rather than measuring it ([#37](https://github.com/skelf-labs/numaperf/issues/37)), and its `--threads` flag is ignored ([#14](https://github.com/skelf-labs/numaperf/issues/14)).
+- **Soft-mode allocation can crash.** If `mbind` fails (for example a policy naming a node that does not exist), `NumaRegion::anon` unmaps the memory and keeps using it ([#22](https://github.com/skelf-labs/numaperf/issues/22)).
+- **Multi-node code paths are untested.** CI runners have one NUMA node, so distance-ordered stealing, node-ID gaps and memory-only nodes never run there ([#23](https://github.com/skelf-labs/numaperf/issues/23), [#39](https://github.com/skelf-labs/numaperf/issues/39), [#40](https://github.com/skelf-labs/numaperf/issues/40)).
+- **Node IDs with gaps break things.** Distances are wrong ([#12](https://github.com/skelf-labs/numaperf/issues/12)) and `NumaExecutor` workers panic ([#25](https://github.com/skelf-labs/numaperf/issues/25)). Node 63 is dropped from memory policies ([#13](https://github.com/skelf-labs/numaperf/issues/13)).
+- **CPU-less (memory-only) nodes** get an unpinned executor worker, and strict mode fails to build ([#26](https://github.com/skelf-labs/numaperf/issues/26)).
+- **Scheduler gaps:** `submit()` always queues on node 0 ([#28](https://github.com/skelf-labs/numaperf/issues/28)), `shutdown_timeout` ignores its timeout ([#27](https://github.com/skelf-labs/numaperf/issues/27)), and idle workers poll every 100 µs instead of being woken ([#29](https://github.com/skelf-labs/numaperf/issues/29)).
+- **Memory placement gaps:** `Prefault::ParallelTouch` does not pin its threads, so `Local` regions can scatter ([#31](https://github.com/skelf-labs/numaperf/issues/31)); explicit huge-page regions that are not a whole number of huge pages fail to unmap ([#32](https://github.com/skelf-labs/numaperf/issues/32)).
+- **Hard-mode detection asks for the wrong capabilities** (`CAP_SYS_ADMIN`/`CAP_SYS_NICE`, which `mbind` and `sched_setaffinity` do not need), so it reports hard mode as unavailable on machines where it works ([#33](https://github.com/skelf-labs/numaperf/issues/33)).
+- **The fallback topology is wrong in containers** with a restricted cpuset ([#15](https://github.com/skelf-labs/numaperf/issues/15)).
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+MIT, copyright the Skelf Labs contributors; see [LICENSE](LICENSE).
 
 ## Contributing
 
-Contributions are welcome! Please see our [GitHub repository](https://github.com/Skelf-Research/numaperf) for:
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); issues labelled
+[good first issue](https://github.com/skelf-labs/numaperf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+are scoped for a first PR and none of them need a multi-socket machine. Systems-performance work across
+Skelf Labs is collected under the
+[`track: systems-perf`](https://github.com/search?q=org%3Askelf-labs+label%3A%22track%3A+systems-perf%22+is%3Aopen&type=issues) label.
 
-- [Issue tracker](https://github.com/Skelf-Research/numaperf/issues)
-- [Contributing guidelines](https://github.com/Skelf-Research/numaperf/blob/main/CONTRIBUTING.md)
+For help, open a [GitHub issue](https://github.com/skelf-labs/numaperf/issues). Report security problems privately through
+[GitHub private reporting](https://github.com/skelf-labs/numaperf/security/advisories/new) (see [SECURITY.md](SECURITY.md)).
 
-For support, contact [support@skelfresearch.com](mailto:support@skelfresearch.com).
+## Links
+
+🌐 [Website](https://numaperf.skelfresearch.com) · 📚 [Documentation](https://docs.skelfresearch.com/numaperf) · 🔬 [More projects](https://skelfresearch.com/projects) · 🤗 [Hugging Face](https://huggingface.co/skelfresearch)
+
+**Related projects:** [zviz](https://zviz.skelfresearch.com) (container isolation) · [gpuemu](https://github.com/skelf-labs/gpuemu) (GPU kernel correctness; [site](https://gpuemu.skelfresearch.com)) · [sigc](https://sigc.skelfresearch.com) (the quant's compiler)
 
 ---
 
-Built with care by [Skelf Research](https://github.com/Skelf-Research).
-
----
-
-## Part of Skelf Research
-
-`numaperf` is built by **[Skelf Research](https://skelfresearch.com)** — an independent UK AI research lab publishing production-grade open-source projects.
-
-🌐 [Website](https://numaperf.skelfresearch.com) · 📚 [Documentation](https://docs.skelfresearch.com/numaperf) · 🔬 [All projects](https://skelfresearch.com/projects) · 🤗 [Hugging Face](https://huggingface.co/skelfresearch)
-
-**Related projects:** [zviz](https://zviz.skelfresearch.com) (container isolation) · [gpuemu](https://gpuemu.skelfresearch.com) (GPU kernel correctness) · [sigc](https://sigc.skelfresearch.com) (the quant's compiler)
-
-<sub>Released under the MIT License. © Skelf Research Limited.</sub>
+<p align="center"><sub>A public release from <a href="https://github.com/skelf-labs">Skelf Labs</a>, an open-research AI lab based in Scotland.</sub></p>

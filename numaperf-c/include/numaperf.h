@@ -5,7 +5,7 @@
  * and NUMA-aware memory allocation.
  *
  * License: MIT
- * Repository: https://github.com/Skelf-Research/numaperf
+ * Repository: https://github.com/skelf-labs/numaperf
  */
 
 

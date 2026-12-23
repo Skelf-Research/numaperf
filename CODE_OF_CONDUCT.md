@@ -22,7 +22,9 @@ Examples of unacceptable behavior:
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at [support@skelfresearch.com](mailto:support@skelfresearch.com).
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers privately through
+[GitHub private reporting](https://github.com/skelf-labs/numaperf/security/advisories/new)
+on this repository, or by contacting the maintainers on GitHub.
 
 All complaints will be reviewed and investigated and will result in a response that is deemed necessary and appropriate to the circumstances.
 

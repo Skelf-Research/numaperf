@@ -82,10 +82,10 @@ Hard mode supported: yes
 
 ## Part of numaperf
 
-This crate is part of the [numaperf](https://github.com/Skelf-Research/numaperf) workspace.
+This crate is part of the [numaperf](https://github.com/skelf-labs/numaperf) workspace.
 
 - [Documentation](https://docs.skelfresearch.com/numaperf)
-- [GitHub](https://github.com/Skelf-Research/numaperf)
+- [GitHub](https://github.com/skelf-labs/numaperf)
 
 ## License
 
