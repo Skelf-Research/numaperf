@@ -103,14 +103,14 @@ impl NumaRegion {
         let enforcement = match syscall::mbind(result.ptr, result.len, &policy) {
             Ok(level) => level,
             Err(e) => {
-                // Clean up on failure
-                let _ = syscall::munmap(result.ptr, result.len);
-
                 if mode.is_strict() {
+                    // Clean up on failure; the mapping is not returned.
+                    let _ = syscall::munmap(result.ptr, result.len);
                     return Err(e);
                 }
 
-                // In soft mode, continue with no enforcement
+                // In soft mode, keep the mapping and continue with no
+                // enforcement. The region owns it and unmaps it on drop.
                 EnforcementLevel::none(format!("mbind failed: {}", e))
             }
         };
@@ -260,6 +260,50 @@ mod tests {
         assert_eq!(region.len(), 4096 * 10);
         assert!(!region.is_empty());
         assert_eq!(region.policy(), &MemPolicy::Local);
+    }
+
+    /// When mbind fails in soft mode the region must keep a valid mapping:
+    /// it is prefaulted, written to and unmapped exactly once on drop.
+    #[test]
+    fn test_soft_mode_mbind_failure_keeps_mapping() {
+        // MPOL_BIND with an empty node mask is always rejected by the kernel.
+        let policy = MemPolicy::Bind(numaperf_core::NodeMask::new());
+        let len = 4096 * 4;
+
+        let mut region = NumaRegion::anon_with_mode(
+            len,
+            policy,
+            HugePageMode::None,
+            Prefault::Touch,
+            HardMode::Soft,
+        )
+        .expect("soft mode should not fail when mbind fails");
+
+        assert_eq!(region.len(), len);
+        assert!(!region.enforcement().is_strict());
+
+        let slice = region.as_mut_slice();
+        slice.fill(0xAB);
+        assert!(region.as_slice().iter().all(|&b| b == 0xAB));
+        drop(region);
+
+        // Allocating again after the drop must still work.
+        let again = NumaRegion::anon(len, MemPolicy::Local, HugePageMode::None, Prefault::Touch)
+            .expect("allocation should succeed");
+        assert_eq!(again.len(), len);
+    }
+
+    #[test]
+    fn test_hard_mode_mbind_failure_returns_error() {
+        let policy = MemPolicy::Bind(numaperf_core::NodeMask::new());
+        let result = NumaRegion::anon_with_mode(
+            4096,
+            policy,
+            HugePageMode::None,
+            Prefault::None,
+            HardMode::Strict,
+        );
+        assert!(result.is_err());
     }
 
     #[test]

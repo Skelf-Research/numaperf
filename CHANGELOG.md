@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `CLAIMS.md`, a ledger of every performance and capability claim with its evidence, and a "What doesn't work yet" section in the README.
 
+### Fixed
+
+- `NumaRegion::anon_with_mode` in soft mode no longer unmaps the region when `mbind` fails; the region keeps its mapping (with `EnforcementLevel::None`) and unmaps it once on drop.
+
 ## [0.1.0] - 2026-05-09
 
 ### Added
