@@ -1,6 +1,6 @@
 site_name: numaperf Documentation
 site_description: NUMA-first runtime for latency-critical Rust applications
-site_url: https://docs.skelfresearch.com/numaperf/
+site_url: https://skelf-labs.github.io/numaperf/
 
 repo_name: skelf-labs/numaperf
 edit_uri: edit/main/documentation/docs/

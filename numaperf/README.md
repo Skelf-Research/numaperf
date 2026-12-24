@@ -1,7 +1,7 @@
 # numaperf
 
 [![Crates.io](https://img.shields.io/crates/v/numaperf.svg)](https://crates.io/crates/numaperf)
-[![Documentation](https://img.shields.io/badge/docs-skelfresearch.com-blue)](https://docs.skelfresearch.com/numaperf)
+[![Documentation](https://img.shields.io/badge/docs-GitHub_Pages-blue)](https://skelf-labs.github.io/numaperf/)
 
 **NUMA-first runtime for latency-critical Rust applications.**
 
@@ -24,7 +24,8 @@ use numaperf::{Topology, ScopedPin, NumaRegion, MemPolicy, NodeMask, Prefault};
 fn main() -> Result<(), numaperf::NumaError> {
     // Discover NUMA topology
     let topo = Topology::discover()?;
-    let node0 = topo.numa_nodes()[0].id();
+    let node = &topo.numa_nodes()[0];
+    let node0 = node.id();
 
     // Pin this thread to node 0's CPUs (restored when `_pin` is dropped)
     let _pin = ScopedPin::pin_current(node.cpus().clone())?;
@@ -59,7 +60,7 @@ fn main() -> Result<(), numaperf::NumaError> {
 
 This is the main entry point for the [numaperf](https://github.com/skelf-labs/numaperf) workspace.
 
-- [Documentation](https://docs.skelfresearch.com/numaperf)
+- [Documentation](https://skelf-labs.github.io/numaperf/)
 - [GitHub](https://github.com/skelf-labs/numaperf)
 
 ## License

@@ -1,7 +1,7 @@
 # numaperf
 
 [![Crates.io](https://img.shields.io/crates/v/numaperf.svg)](https://crates.io/crates/numaperf)
-[![Documentation](https://img.shields.io/badge/docs-skelfresearch.com-blue)](https://docs.skelfresearch.com/numaperf)
+[![Documentation](https://img.shields.io/badge/docs-GitHub_Pages-blue)](https://skelf-labs.github.io/numaperf/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/skelf-labs/numaperf/blob/main/LICENSE)
 [![CI](https://github.com/skelf-labs/numaperf/actions/workflows/ci.yml/badge.svg)](https://github.com/skelf-labs/numaperf/actions)
 [![Release](https://img.shields.io/github/v/release/skelf-labs/numaperf)](https://github.com/skelf-labs/numaperf/releases/latest)
@@ -12,8 +12,7 @@
 numaperf gives you explicit control over memory placement, thread pinning, and work scheduling on NUMA systems. Stop guessing where your data lives and start guaranteeing it.
 
 <p align="center">
-  <a href="https://numaperf.skelfresearch.com"><b>Website</b></a> •
-  <a href="https://docs.skelfresearch.com/numaperf">Documentation</a> •
+  <a href="https://skelf-labs.github.io/numaperf/"><b>Documentation</b></a> •
   <a href="#what-doesnt-work-yet">What doesn't work yet</a> •
   <a href="CLAIMS.md">Claims</a> •
   <a href="https://github.com/skelf-labs">Skelf Labs</a>
@@ -42,7 +41,8 @@ use numaperf::{Topology, ScopedPin, NumaRegion, MemPolicy, NodeMask, Prefault};
 fn main() -> Result<(), numaperf::NumaError> {
     // Discover NUMA topology
     let topo = Topology::discover()?;
-    let node0 = topo.numa_nodes()[0].id();
+    let node = &topo.numa_nodes()[0];
+    let node0 = node.id();
 
     // Pin this thread to node 0's CPUs (restored when `_pin` is dropped)
     let _pin = ScopedPin::pin_current(node.cpus().clone())?;
@@ -84,10 +84,10 @@ fn main() -> Result<(), numaperf::NumaError> {
 
 ## Documentation
 
-- [**Getting Started**](https://docs.skelfresearch.com/numaperf/getting-started/quickstart/) - 5-minute tutorial
-- [**Guides**](https://docs.skelfresearch.com/numaperf/guides/topology-discovery/) - How-to guides for common tasks
-- [**API Reference**](https://docs.skelfresearch.com/numaperf/api/overview/) - Complete API documentation
-- [**Examples**](https://docs.skelfresearch.com/numaperf/examples/basic-topology/) - Annotated code examples
+- [**Getting Started**](https://skelf-labs.github.io/numaperf/getting-started/quickstart/) - 5-minute tutorial
+- [**Guides**](https://skelf-labs.github.io/numaperf/guides/topology-discovery/) - How-to guides for common tasks
+- [**API Reference**](https://skelf-labs.github.io/numaperf/api/overview/) - Complete API documentation
+- [**Examples**](https://skelf-labs.github.io/numaperf/examples/basic-topology/) - Annotated code examples
 
 ## Crate Structure
 
@@ -142,9 +142,9 @@ For help, open a [GitHub issue](https://github.com/skelf-labs/numaperf/issues). 
 
 ## Links
 
-🌐 [Website](https://numaperf.skelfresearch.com) · 📚 [Documentation](https://docs.skelfresearch.com/numaperf) · 🔬 [More projects](https://skelfresearch.com/projects) · 🤗 [Hugging Face](https://huggingface.co/skelfresearch)
+📚 [Documentation](https://skelf-labs.github.io/numaperf/) · 🦀 [API docs on docs.rs](https://docs.rs/numaperf) · 🔬 [More Skelf Labs projects](https://github.com/skelf-labs)
 
-**Related projects:** [zviz](https://zviz.skelfresearch.com) (container isolation) · [gpuemu](https://github.com/skelf-labs/gpuemu) (GPU kernel correctness; [site](https://gpuemu.skelfresearch.com)) · [sigc](https://sigc.skelfresearch.com) (the quant's compiler)
+**Related projects:** [gpuemu](https://github.com/skelf-labs/gpuemu) (GPU kernel correctness; [docs](https://skelf-labs.github.io/gpuemu/))
 
 ---
 

@@ -1,7 +1,7 @@
 # numaperf-perf
 
 [![Crates.io](https://img.shields.io/crates/v/numaperf-perf.svg)](https://crates.io/crates/numaperf-perf)
-[![Documentation](https://img.shields.io/badge/docs-skelfresearch.com-blue)](https://docs.skelfresearch.com/numaperf/api/observability/)
+[![Documentation](https://img.shields.io/badge/docs-GitHub_Pages-blue)](https://skelf-labs.github.io/numaperf/api/observability/)
 
 **NUMA locality observability and metrics collection.**
 
@@ -73,7 +73,7 @@ fn main() -> Result<(), numaperf_core::NumaError> {
 
 This crate is part of the [numaperf](https://github.com/skelf-labs/numaperf) workspace.
 
-- [Documentation](https://docs.skelfresearch.com/numaperf)
+- [Documentation](https://skelf-labs.github.io/numaperf/)
 - [GitHub](https://github.com/skelf-labs/numaperf)
 
 ## License

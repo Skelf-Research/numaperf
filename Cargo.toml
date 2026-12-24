@@ -22,7 +22,7 @@ rust-version = "1.70"
 authors = ["the Skelf Labs contributors"]
 repository = "https://github.com/skelf-labs/numaperf"
 homepage = "https://github.com/skelf-labs/numaperf"
-documentation = "https://docs.skelfresearch.com/numaperf"
+documentation = "https://skelf-labs.github.io/numaperf/"
 keywords = ["numa", "memory", "performance", "scheduling", "affinity"]
 categories = ["concurrency", "memory-management", "os"]
 
