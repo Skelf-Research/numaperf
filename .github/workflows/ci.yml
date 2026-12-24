@@ -86,6 +86,11 @@ jobs:
       - name: Run tests
         run: cargo test --workspace
 
+      - name: Run the Tokio and Rayon examples (single-node runner)
+        run: |
+          cargo run -p numaperf --example tokio_per_node
+          cargo run -p numaperf --example rayon_per_node
+
   docs:
     name: Docs
     runs-on: ubuntu-latest

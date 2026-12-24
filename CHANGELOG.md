@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Tokio and Rayon integration examples: `tokio_per_node` and `rayon_per_node` build one runtime or pool per NUMA node, pin its threads in the thread-start hook and keep each node's data in node-local memory, with a guide, "Using numaperf with Tokio and Rayon"; `numaperf::set_affinity` is now re-exported for such hooks (#2).
 - `CLAIMS.md`, a ledger of every performance and capability claim with its evidence, and a "What doesn't work yet" section in the README.
 
 ### Fixed

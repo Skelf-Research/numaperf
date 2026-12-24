@@ -210,6 +210,22 @@ pub use numaperf_affinity::ScopedPin;
 /// ```
 pub use numaperf_affinity::get_affinity;
 
+/// Set the current thread's CPU affinity mask, with no guard to restore it.
+///
+/// Prefer [`ScopedPin`] in ordinary code. This is for places that cannot hold
+/// a guard, such as a thread-start hook (`tokio::runtime::Builder::on_thread_start`,
+/// `rayon::ThreadPoolBuilder::start_handler`) that pins a pool's threads for
+/// their whole life. See `examples/tokio_per_node.rs` and `examples/rayon_per_node.rs`.
+///
+/// # Example
+///
+/// ```no_run
+/// let topo = numaperf::Topology::discover()?;
+/// numaperf::set_affinity(&topo.cpu_set(numaperf::NodeId::new(0)))?;
+/// # Ok::<(), numaperf::NumaError>(())
+/// ```
+pub use numaperf_affinity::set_affinity;
+
 // =============================================================================
 // Memory Placement
 // =============================================================================

@@ -60,6 +60,7 @@ nav:
     - Sharded Data: guides/sharded-data.md
     - Observability: guides/observability.md
     - Device Locality: guides/device-locality.md
+    - Tokio and Rayon: guides/tokio-and-rayon.md
   - API Reference:
     - Overview: api/overview.md
     - Core Types: api/core-types.md
