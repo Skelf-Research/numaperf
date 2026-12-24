@@ -4,6 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-skelfresearch.com-blue)](https://docs.skelfresearch.com/numaperf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/skelf-labs/numaperf/blob/main/LICENSE)
 [![CI](https://github.com/skelf-labs/numaperf/actions/workflows/ci.yml/badge.svg)](https://github.com/skelf-labs/numaperf/actions)
+[![Release](https://img.shields.io/github/v/release/skelf-labs/numaperf)](https://github.com/skelf-labs/numaperf/releases/latest)
 [![MSRV](https://img.shields.io/badge/MSRV-1.70-blue.svg)](https://github.com/skelf-labs/numaperf)
 
 **NUMA-first runtime for latency-critical Rust applications.**
@@ -113,11 +114,10 @@ numaperf is organized as a workspace. Use the `numaperf` facade crate for everyt
 
 ## What doesn't work yet
 
-numaperf 0.1 builds and its tests pass, but it has not been run in CI on a multi-node machine, and reading the code turned up the problems below. Each one links its issue.
+numaperf 0.2 builds and its tests pass, but it has not been run in CI on a multi-node machine, and reading the code turned up the problems below. Each one links its issue.
 
 - **The quick start above does not compile.** `ScopedPin::to_node` does not exist ([#1](https://github.com/skelf-labs/numaperf/issues/1)).
 - **No performance number in this repository is measured yet.** There is no benchmark receipt for remote-vs-local latency, bandwidth or numaperf's own overheads ([#3](https://github.com/skelf-labs/numaperf/issues/3), [#38](https://github.com/skelf-labs/numaperf/issues/38)); `numaperf-bench` reports `locality_ratio: 1.0` as a constant rather than measuring it ([#37](https://github.com/skelf-labs/numaperf/issues/37)), and its `--threads` flag is ignored ([#14](https://github.com/skelf-labs/numaperf/issues/14)).
-- **Soft-mode allocation can crash.** If `mbind` fails (for example a policy naming a node that does not exist), `NumaRegion::anon` unmaps the memory and keeps using it ([#22](https://github.com/skelf-labs/numaperf/issues/22)).
 - **Multi-node code paths are untested.** CI runners have one NUMA node, so distance-ordered stealing, node-ID gaps and memory-only nodes never run there ([#23](https://github.com/skelf-labs/numaperf/issues/23), [#39](https://github.com/skelf-labs/numaperf/issues/39), [#40](https://github.com/skelf-labs/numaperf/issues/40)).
 - **Node IDs with gaps break things.** Distances are wrong ([#12](https://github.com/skelf-labs/numaperf/issues/12)) and `NumaExecutor` workers panic ([#25](https://github.com/skelf-labs/numaperf/issues/25)). Node 63 is dropped from memory policies ([#13](https://github.com/skelf-labs/numaperf/issues/13)).
 - **CPU-less (memory-only) nodes** get an unpinned executor worker, and strict mode fails to build ([#26](https://github.com/skelf-labs/numaperf/issues/26)).

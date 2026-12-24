@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
 ### Changed
 
 - Documentation site: sidebar navigation and corrected links to the project pages.
 - The project is now maintained by Skelf Labs: repository links point to `github.com/skelf-labs/numaperf`, the licence names the Skelf Labs contributors, and security and conduct reports go through GitHub private reporting instead of email.
 - README: the remote-memory latency figure is marked as unmeasured, and the platform table says what CI actually tests.
+- Dependency requirements: `thiserror` 2.0.21 and `criterion` 0.8.2 (#10); CI uses a newer `actions/checkout` (#11).
 
 ### Added
 
@@ -20,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `NumaRegion::anon_with_mode` in soft mode no longer unmaps the region when `mbind` fails; the region keeps its mapping (with `EnforcementLevel::None`) and unmaps it once on drop.
+- `NumaRegion::anon_with_mode` (and so `NumaRegion::anon`) in soft mode no longer unmaps the region when `mbind` fails; the region keeps its mapping (with `EnforcementLevel::None`) and unmaps it once on drop (#22, [#20](https://github.com/skelf-labs/numaperf/pull/20)).
 
 ## [0.1.0] - 2026-05-09
 
@@ -37,5 +40,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hard mode enforcement: strict vs soft mode for guaranteed NUMA placement.
 - Platform support: full support on Linux x86_64 and aarch64; graceful degradation on single-socket systems and non-Linux platforms.
 
-[Unreleased]: https://github.com/skelf-labs/numaperf/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/skelf-labs/numaperf/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/skelf-labs/numaperf/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/skelf-labs/numaperf/releases/tag/v0.1.0
