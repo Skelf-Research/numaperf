@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use numaperf, please cite it as below."
+title: "numaperf: a NUMA-first runtime for latency-critical Rust applications"
+type: software
+authors:
+  - name: "the Skelf Labs contributors"
+version: "0.2.0"
+date-released: "2026-12-24"
+repository-code: "https://github.com/skelf-labs/numaperf"
+url: "https://skelf-labs.github.io/numaperf/"
+license: MIT
+abstract: "NUMA-first runtime for latency-critical Rust applications."
+keywords:
+  - numa
+  - rust
+  - low-latency
+  - thread-pinning
+  - scheduler
+  - hpc

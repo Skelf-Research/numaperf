@@ -146,7 +146,13 @@ For help, open a [GitHub issue](https://github.com/skelf-labs/numaperf/issues). 
 
 📚 [Documentation](https://skelf-labs.github.io/numaperf/) · 🦀 [API docs on docs.rs](https://docs.rs/numaperf) · 🔬 [More Skelf Labs projects](https://github.com/skelf-labs)
 
-**Related projects:** [gpuemu](https://github.com/skelf-labs/gpuemu) (GPU kernel correctness; [docs](https://skelf-labs.github.io/gpuemu/))
+## More from Skelf Labs
+
+- [obuka](https://github.com/skelf-labs/obuka) ([docs](https://skelf-labs.github.io/obuka/)): a communication and precision layer for large-scale training: topology-aware collectives, gradient overlap, unified FP8.
+- [smid](https://github.com/skelf-labs/smid) ([docs](https://skelf-labs.github.io/smid/)): compiles one fixed LLM deployment into an immutable .smid bundle and measures it against tuned vLLM.
+- [gpuabi](https://github.com/skelf-labs/gpuabi) ([docs](https://skelf-labs.github.io/gpuabi/)): a small, versioned C++ interface between LLM serving front-ends and a GPU-resident inference loop (pre-alpha).
+- [gpuemu](https://github.com/skelf-labs/gpuemu) ([docs](https://skelf-labs.github.io/gpuemu/)): a GPU-less correctness oracle that catches silently-wrong deep-learning kernels before production.
+- Questions, ideas and show-and-tell: [Skelf Labs discussions](https://github.com/orgs/skelf-labs/discussions)
 
 ---
 

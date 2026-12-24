@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `CITATION.cff` for v0.2.0 (validated with `cffconvert --validate`), and a "More from Skelf Labs" section linking the other Skelf Labs projects at the end of the README and the documentation home page (it replaces the README's one-line "Related projects" entry).
+
 ### Changed
 
+- The documentation home page states the licence correctly as MIT (it said MIT and Apache 2.0; the crates and `LICENSE` are MIT only).
 - The documentation site is published to GitHub Pages at https://skelf-labs.github.io/numaperf/ by `.github/workflows/docs.yml`, which runs `mkdocs build --strict` on every pull request and deploys from `main` (MkDocs versions are hash-pinned in `documentation/requirements-lock.txt`). The READMEs, `documentation` in `Cargo.toml` and `site_url` point there instead of the old documentation host.
 
 ### Fixed
