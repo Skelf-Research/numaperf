@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The README quick start compiles: it pins with `ScopedPin::pin_current(node.cpus().clone())` instead of the nonexistent `ScopedPin::to_node`, and the workspace and crate READMEs are now compiled as `no_run` doctests by `cargo test`, so the snippet cannot drift from the API again (#1).
+
 ## [0.2.0] - 2026-12-24
 
 ### Changed

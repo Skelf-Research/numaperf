@@ -430,6 +430,24 @@ pub use numaperf_perf::LocalityReport;
 /// Locality health classification.
 pub use numaperf_perf::LocalityHealth;
 
+// =============================================================================
+// README doctests
+// =============================================================================
+
+// The README code blocks are compiled by `cargo test --doc` so the quick start
+// cannot drift from the API again (#1). They are `no_run`: running them needs
+// NUMA hardware and allocates 1 GB.
+
+/// Compiles the code in the workspace README.
+#[cfg(doctest)]
+#[doc = include_str!("../../README.md")]
+pub struct WorkspaceReadmeDoctests;
+
+/// Compiles the code in this crate's README.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+pub struct CrateReadmeDoctests;
+
 #[cfg(test)]
 mod tests {
     use super::*;

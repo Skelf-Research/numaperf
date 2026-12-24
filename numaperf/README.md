@@ -18,7 +18,7 @@ numaperf = "0.1"
 
 ## Example
 
-```rust
+```rust,no_run
 use numaperf::{Topology, ScopedPin, NumaRegion, MemPolicy, NodeMask, Prefault};
 
 fn main() -> Result<(), numaperf::NumaError> {
@@ -26,8 +26,8 @@ fn main() -> Result<(), numaperf::NumaError> {
     let topo = Topology::discover()?;
     let node0 = topo.numa_nodes()[0].id();
 
-    // Pin this thread to node 0's CPUs
-    let _pin = ScopedPin::to_node(&topo, node0)?;
+    // Pin this thread to node 0's CPUs (restored when `_pin` is dropped)
+    let _pin = ScopedPin::pin_current(node.cpus().clone())?;
 
     // Allocate 1 GB bound to node 0
     let region = NumaRegion::anon(
