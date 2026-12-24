@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-24
+
 ### Added
 
 - hwloc cross-check: `cargo run -p numaperf --example hwloc_compare` compares `Topology::discover()` with hwloc's `lstopo --of xml` (node IDs, CPUs per node, memory per node with huge pages, and the distance matrix when hwloc reports one) and exits non-zero on a mismatch. `numaperf/tests/hwloc_crosscheck.rs` runs the same code (parser tests on a two-node hwloc document always; the live comparison skips without hwloc unless `NUMAPERF_REQUIRE_HWLOC=1`), a new CI job installs `hwloc-nox` and runs both, and the guide is `documentation/docs/guides/hwloc-crosscheck.md`. The hosted runner has one NUMA node, so CI does not compare distances.
@@ -15,7 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The documentation home page states the licence correctly as MIT (it said MIT and Apache 2.0; the crates and `LICENSE` are MIT only).
-- The documentation site is published to GitHub Pages at https://skelf-labs.github.io/numaperf/ by `.github/workflows/docs.yml`, which runs `mkdocs build --strict` on every pull request and deploys from `main` (MkDocs versions are hash-pinned in `documentation/requirements-lock.txt`). The READMEs, `documentation` in `Cargo.toml` and `site_url` point there instead of the old documentation host.
+- The documentation site is published to GitHub Pages at https://skelf-labs.github.io/numaperf/ by `.github/workflows/docs.yml`, which runs `mkdocs build --strict` on every pull request and deploys from `main` (MkDocs versions are hash-pinned in `documentation/requirements-lock.txt`). The READMEs, `documentation` in `Cargo.toml` and `site_url` point there instead of the old documentation host. The README links the integrations and the contributor track near the top.
+- The documentation's Changelog page was a placeholder from before 0.1.0 ("0.1.0 - 2024-XX-XX", links to a nonexistent repository); it now points to this file and lists the real versions.
 
 ### Fixed
 
@@ -54,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hard mode enforcement: strict vs soft mode for guaranteed NUMA placement.
 - Platform support: full support on Linux x86_64 and aarch64; graceful degradation on single-socket systems and non-Linux platforms.
 
-[Unreleased]: https://github.com/skelf-labs/numaperf/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/skelf-labs/numaperf/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/skelf-labs/numaperf/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/skelf-labs/numaperf/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/skelf-labs/numaperf/releases/tag/v0.1.0

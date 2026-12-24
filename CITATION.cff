@@ -4,7 +4,7 @@ title: "numaperf: a NUMA-first runtime for latency-critical Rust applications"
 type: software
 authors:
   - name: "the Skelf Labs contributors"
-version: "0.2.0"
+version: "0.2.1"
 date-released: "2026-12-24"
 repository-code: "https://github.com/skelf-labs/numaperf"
 url: "https://skelf-labs.github.io/numaperf/"
