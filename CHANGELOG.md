@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- hwloc cross-check: `cargo run -p numaperf --example hwloc_compare` compares `Topology::discover()` with hwloc's `lstopo --of xml` (node IDs, CPUs per node, memory per node with huge pages, and the distance matrix when hwloc reports one) and exits non-zero on a mismatch. `numaperf/tests/hwloc_crosscheck.rs` runs the same code (parser tests on a two-node hwloc document always; the live comparison skips without hwloc unless `NUMAPERF_REQUIRE_HWLOC=1`), a new CI job installs `hwloc-nox` and runs both, and the guide is `documentation/docs/guides/hwloc-crosscheck.md`. The hosted runner has one NUMA node, so CI does not compare distances.
 - `CITATION.cff` for v0.2.0 (validated with `cffconvert --validate`), and a "More from Skelf Labs" section linking the other Skelf Labs projects at the end of the README and the documentation home page (it replaces the README's one-line "Related projects" entry).
 
 ### Changed

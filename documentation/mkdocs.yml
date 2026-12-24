@@ -61,6 +61,7 @@ nav:
     - Observability: guides/observability.md
     - Device Locality: guides/device-locality.md
     - Tokio and Rayon: guides/tokio-and-rayon.md
+    - Cross-checking with hwloc: guides/hwloc-crosscheck.md
   - API Reference:
     - Overview: api/overview.md
     - Core Types: api/core-types.md

@@ -18,7 +18,7 @@ numaperf gives you explicit control over memory placement, thread pinning, and w
   <a href="https://github.com/skelf-labs">Skelf Labs</a>
 </p>
 
-**Integrations:** [Tokio and Rayon](documentation/docs/guides/tokio-and-rayon.md) (one runtime or thread pool per NUMA node, with [examples](numaperf/examples)) · C API ([`numaperf-c`](numaperf-c)). **Contribute:** [systems performance engineer track](https://github.com/orgs/skelf-labs/discussions/21) · [good first issues](https://github.com/skelf-labs/numaperf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+**Integrations:** [Tokio and Rayon](documentation/docs/guides/tokio-and-rayon.md) (one runtime or thread pool per NUMA node, with [examples](numaperf/examples)) · [hwloc cross-check](documentation/docs/guides/hwloc-crosscheck.md) (`lstopo` vs `Topology::discover()`, run in CI) · criterion benches ([`numaperf-bench`](numaperf-bench); compiled in CI, no receipts yet) · C API ([`numaperf-c`](numaperf-c)). **Contribute:** [systems performance engineer track](https://github.com/orgs/skelf-labs/discussions/21) · [good first issues](https://github.com/skelf-labs/numaperf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
 
 ## Why numaperf?
 
