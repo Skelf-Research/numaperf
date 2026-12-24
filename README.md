@@ -18,6 +18,8 @@ numaperf gives you explicit control over memory placement, thread pinning, and w
   <a href="https://github.com/skelf-labs">Skelf Labs</a>
 </p>
 
+**Integrations:** [Tokio and Rayon](documentation/docs/guides/tokio-and-rayon.md) (one runtime or thread pool per NUMA node, with [examples](numaperf/examples)) · C API ([`numaperf-c`](numaperf-c)). **Contribute:** [systems performance engineer track](https://github.com/orgs/skelf-labs/discussions/21) · [good first issues](https://github.com/skelf-labs/numaperf/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+
 ## Why numaperf?
 
 On multi-socket servers, memory attached to another socket is slower to reach than local memory, and how much slower depends on the machine. We have not measured it yet: the "2-3x" figure this README used to quote has no receipt ([CLAIMS.md](CLAIMS.md), [#3](https://github.com/skelf-labs/numaperf/issues/3)). Most applications ignore placement, which makes their performance depend on where the scheduler and first-touch happened to put things. numaperf makes NUMA a first-class concern:
