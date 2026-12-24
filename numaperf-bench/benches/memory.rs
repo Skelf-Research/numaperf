@@ -1,7 +1,8 @@
 //! Criterion benchmarks for memory allocation.
 
-use criterion::{black_box, criterion_group, criterion_main, BenchmarkId, Criterion, Throughput};
+use criterion::{criterion_group, criterion_main, BenchmarkId, Criterion, Throughput};
 use numaperf::{MemPolicy, NodeId, NodeMask, NumaRegion, Prefault, Topology};
+use std::hint::black_box;
 use std::sync::Arc;
 
 fn memory_allocation_benchmarks(c: &mut Criterion) {
