@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `CpuSet` implements `FromStr`; parse error cases are covered by tests (#17)
+
 ## [0.2.1] - 2026-12-24
 
 ### Added

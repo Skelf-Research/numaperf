@@ -201,6 +201,15 @@ impl CpuSet {
     }
 }
 
+/// Parse a CPU list such as `"0-3,8"` using [`CpuSet::parse`].
+impl std::str::FromStr for CpuSet {
+    type Err = ParseCpuSetError;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Self::parse(s)
+    }
+}
+
 impl Default for CpuSet {
     fn default() -> Self {
         Self::new()
@@ -475,6 +484,87 @@ mod tests {
         assert!(set2.contains(1));
         assert!(set2.contains(3));
         assert!(set2.contains(5));
+    }
+
+    #[test]
+    fn test_cpu_set_parse_empty() {
+        for input in ["", "  ", "\n"] {
+            assert_eq!(CpuSet::parse(input), Ok(CpuSet::new()), "{input:?}");
+        }
+    }
+
+    #[test]
+    fn test_cpu_set_parse_sysfs_newline() {
+        assert_eq!(CpuSet::parse("0-3\n"), Ok((0..4).collect()));
+    }
+
+    #[test]
+    fn test_cpu_set_parse_reversed_range() {
+        assert_eq!(
+            CpuSet::parse("3-1"),
+            Err(ParseCpuSetError::InvalidRange(3, 1))
+        );
+    }
+
+    #[test]
+    fn test_cpu_set_parse_out_of_range() {
+        for input in ["1024", "0-1024"] {
+            assert_eq!(
+                CpuSet::parse(input),
+                Err(ParseCpuSetError::CpuOutOfRange(1024)),
+                "{input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_cpu_set_parse_last_cpu() {
+        assert_eq!(CpuSet::parse("1023"), Ok(CpuSet::single(1023)));
+    }
+
+    #[test]
+    fn test_cpu_set_parse_invalid_number() {
+        for input in ["a", "1-", "-3"] {
+            assert!(
+                matches!(
+                    CpuSet::parse(input),
+                    Err(ParseCpuSetError::InvalidNumber(_))
+                ),
+                "{input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_cpu_set_parse_empty_and_padded_entries() {
+        for input in ["0,,2", "0, 2"] {
+            assert_eq!(
+                CpuSet::parse(input),
+                Ok([0, 2].into_iter().collect()),
+                "{input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_cpu_set_display_round_trip() {
+        for set in [
+            CpuSet::new(),
+            CpuSet::single(1023),
+            (0..4).collect(),
+            [0, 2, 63, 64, 65, 1023].into_iter().collect(),
+        ] {
+            assert_eq!(CpuSet::parse(&set.to_string()), Ok(set));
+        }
+    }
+
+    #[test]
+    fn test_cpu_set_from_str() {
+        assert_eq!("0-3".parse::<CpuSet>(), Ok((0..4).collect()));
+        assert_eq!(
+            "3-1".parse::<CpuSet>(),
+            Err(ParseCpuSetError::InvalidRange(3, 1))
+        );
     }
 
     #[test]

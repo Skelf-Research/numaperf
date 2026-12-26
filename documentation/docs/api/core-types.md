@@ -54,7 +54,7 @@ let cpus = CpuSet::single(0);
 
 // Parse from string
 let cpus = CpuSet::parse("0-3")?;      // 0, 1, 2, 3
-let cpus = CpuSet::parse("0,2,4")?;    // 0, 2, 4
+let cpus = "0,2,4".parse::<CpuSet>()?; // 0, 2, 4
 let cpus = CpuSet::parse("0-3,8-11")?; // 0-3 and 8-11
 ```
 
